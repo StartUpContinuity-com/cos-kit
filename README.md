@@ -1,4 +1,4 @@
-# COS Kit 2.40.0 — free open beta
+# COS Kit 2.40.1 — free open beta
 
 **COS Kit gives your AI coding harnesses a shared, persistent strategy brain.** One local install serves DeepSeek, OpenCode, Claude Code, Codex and Gemini CLI through a single stable launcher: the same business records, the same portable skills, the same capability controls — no matter which harness you are talking to.
 

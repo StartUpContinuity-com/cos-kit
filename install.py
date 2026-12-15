@@ -116,6 +116,31 @@ def paths(home):
     xdg=P.Path(os.environ.get('XDG_CONFIG_HOME',str(home/'.config'))).expanduser().absolute() if live else home/'.config'
     return {'deepseek':dsh/'skills','opencode':xdg/'opencode/skills','claude':home/'.claude/skills','codex':home/'.agents/skills','gemini':home/'.gemini/skills'}
 
+# Read-only detection of installed harness desktop apps. COS Kit reports them for
+# awareness only: desktop integration contracts are app-specific and are NOT stub
+# targets until an app ships a managed skills interface (see docs/SKILLS.md).
+DESKTOP_APPS=(('opencode','OpenCode'),('chatgpt','ChatGPT'),('claude','Claude'),('codex','Codex'),('deepseek','DeepSeek'),('gemini','Gemini'))
+APP_CONFIG_HINTS={'opencode':('.config/opencode',),'chatgpt':('.config/ChatGPT',),'claude':('.claude',),'codex':('.codex',),'deepseek':('.config/DeepSeek','.deepseek'),'gemini':('.gemini',)}
+DESKTOP_ENTRY_DIRS=('.local/share/applications','.local/share/flatpak/exports/share/applications')
+
+def detect_desktop(home):
+    home=P.Path(home)
+    entries=[]
+    for rel in DESKTOP_ENTRY_DIRS+('/usr/share/applications','/var/lib/flatpak/exports/share/applications'):
+        d=home/rel if rel.startswith('.') else P.Path(rel)
+        try:
+            if not d.is_dir(): continue
+            for f in sorted(d.glob('*.desktop')):
+                try: entries.append((f.name.lower(),f.read_text(encoding='utf-8',errors='replace').lower()))
+                except OSError: continue
+        except OSError: continue
+    found={}
+    for key,label in DESKTOP_APPS:
+        hits=sorted({n for n,t in entries if key in n or key in t})[:4]
+        cfg=[rel for rel in APP_CONFIG_HINTS.get(key,()) if (home/rel).exists()]
+        if hits or cfg: found[key]={'app':label,'desktop_entries':hits,'config_found':[str(home/r) for r in cfg]}
+    return found
+
 def stub(root,n,entry):
     cmd='python3 '+shlex.quote(str(root/'bin/cos-kit.py'))+' kit skill read '+shlex.quote(n)
     # JSON double-quoted scalar is valid YAML; stable stub never embeds skill version or content.
@@ -372,7 +397,7 @@ def perform_install(root,home,a):
     js(root/'active.json',s); report=reconcile(root,home,s)
     if legacy and not report['conflicts'] and (root/'install-manifest.json').exists():
         oldfile=root/'install-manifest.json'; archived=root/'backups'/('legacy-manifest-'+uuid.uuid4().hex+'.json'); write(archived,oldfile.read_bytes()); oldfile.unlink(); syncdir(root)
-    return {'version':v,'trust':s['trust'],'backup':backup,'adapters':report,'live_host_test':'not performed'}
+    return {'version':v,'trust':s['trust'],'backup':backup,'adapters':report,'detected_desktop_apps':detect_desktop(home),'live_host_test':'not performed'}
 
 def snapshot(root,s):
     backup=backup_db(root); dest=root/'backups'/('portable-'+uuid.uuid4().hex); dest.mkdir(mode=0o700)
@@ -499,7 +524,7 @@ def manager(root,home,a):
             try:
                 if tree(skill_path(root,n,e['digest']))!=e['files']: fail('Integrity mismatch')
             except Exception as ex: problems.append({'component':'skill:'+n,'error':str(ex)})
-        return {'version':s['version'],'trust':s['trust'],'problems':problems,'adapters':reconcile(root,home,s,False),'hosts':{h:shutil.which(BINS[h]) for h in s['hosts']},'live_host_test':'not performed'}
+        return {'version':s['version'],'trust':s['trust'],'problems':problems,'adapters':reconcile(root,home,s,False),'hosts':{h:shutil.which(BINS[h]) for h in s['hosts']},'desktop_apps':detect_desktop(home),'live_host_test':'not performed'}
     if a.action=='repair':
         backup=backup_db(root); v=s['version']; bundle=a.bundle or root/'cache/packages'/v; key=key_for(root,a)
         m=verify_package(bundle,key,s['trust']=='development-unsigned',expiry=False)
@@ -575,7 +600,7 @@ def parser():
 def main(argv=None,fixed_root=None):
     a=parser().parse_args(argv); home=(a.user_home or P.Path.home()).expanduser().absolute(); root=(fixed_root or a.root or home/'.local/cos-kit').expanduser().absolute(); a.bundle=a.bundle or (P.Path(__file__).absolute().parent if a.action=='install' else None)
     if a.action=='plan':
-        print(json.dumps({'root':str(root),'hosts':choose_hosts(a,home),'discovery_paths':{h:str(p) for h,p in paths(home).items()},'writes':False,'host_binaries':{h:shutil.which(b) for h,b in BINS.items()}},indent=2)); return
+        print(json.dumps({'root':str(root),'hosts':choose_hosts(a,home),'discovery_paths':{h:str(p) for h,p in paths(home).items()},'writes':False,'host_binaries':{h:shutil.which(b) for h,b in BINS.items()},'desktop_apps':detect_desktop(home)},indent=2)); return
     with lock(root): result=manager(root,home,a)
     print(json.dumps(result,indent=2,ensure_ascii=False))
 

@@ -1,6 +1,6 @@
 ---
 name: cos-kit-public-maintainer
-version: 2.40.0
+version: 2.40.1
 ---
 # Engineering constitution (public beta)
 

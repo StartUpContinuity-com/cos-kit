@@ -4,7 +4,7 @@
     "core/GUIDE.md": "49c5af90920c383e0d8bf8fc5ff665288310ebb7204bbf8a59bd8995deed3cbd",
     "core/assurance-controls.json": "f051f5087dc86a9f436e57b0d498c7ad469cbba2d8c8f46c0e7edaf001f93895",
     "core/assurance-tests.json": "12b1bbb52ed5068fc42c45640936293d5b31434830af40e9817f1089cddcc7e1",
-    "core/cos.py": "5ac94b89fc92fca6c643d10f9a6cd8d9a984eab14648de44de253a9814994650",
+    "core/cos.py": "9461be5c54155fcbf32ebd50da36de162fbc1160925d631aa37f70a8b6323745",
     "core/cos_runtime/__init__.py": "c7dc118f65193cb8ab3db17741870030d44651989fbedbe000e1cb0a163ed7ff",
     "core/cos_runtime/capabilities.py": "41175e865f809047f0d8c01352f33fcb402f2be12242fb973ed05319ec82406f",
     "core/cos_runtime/capability-catalogue.json": "400632187c0133921698824b9a3fa7484f29bfea62d665cf92a505abb68215f6",
@@ -40,9 +40,9 @@
     "skills/cos-start/SKILL.md": "99286af2a181f55eea2d50ca425b92d1b29eb88274241aaefd692f4d05c1f799",
     "skills/cos-tools/SKILL.md": "15e525fff465a19a19630210df2f805b131b4511b45043752a748384d3c676e8"
   },
-  "installer_sha256": "c97a6ca44cdd8d6b076346722a3da4d3ed457d4041444f735204c126724e19bb",
+  "installer_sha256": "9b076b7d447d7450a50f135b58491d23f7b6653390bc94588be6c6ab84446054",
   "protocol": 1,
   "schema": 1,
-  "sequence": 241,
-  "version": "2.40.0"
+  "sequence": 242,
+  "version": "2.40.1"
 }

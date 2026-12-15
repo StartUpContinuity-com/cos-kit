@@ -17,7 +17,7 @@ def main():
     cli=root/'bin/cos-kit.py'
     def call(*args):return json.loads(run(cli,*args))
     def add(kind,**data):return call('add',kind,json.dumps(data))
-    assert call('status')['version']=='2.40.0'
+    assert call('status')['version']=='2.40.1'
     w=add('workspace',name='Synthetic enterprise');sales=add('workspace',name='Sales',parent_id=w['id']);o=add('objective',workspace_id=w['id'],title='Improve revenue',owner='Test manager',horizon='FY 2027')
     add('goal',objective_id=o['id'],name='Revenue',baseline=100,target=120,unit='GBP thousands',direction='higher',due='2027-12-31')
     d=add('discussion',objective_id=o['id'],author='Test team',text='Improve conversion and demand generation.')
