@@ -34,7 +34,7 @@ python3 tools/test_drive.py
 python3 install.py plan --harness all
 ```
 
-**3. Install** (signature-verified; replaces `all` with `deepseek`, `opencode`, `claude`, `codex` or `gemini` to attach one host at a time):
+**3. Install and self-setup** (replaces `all` with `deepseek`, `opencode`, `claude`, `codex` or `gemini` to attach one host at a time):
 
 ```bash
 python3 setup.py --harness all --profile light --public-key cos-kit-public.pem
@@ -43,6 +43,8 @@ python3 "$COS" status
 python3 "$COS" kit doctor
 python3 "$COS" capability list
 ```
+
+Setup **checks your machine first** (nothing written yet): it reports CLI harness binaries on your PATH and installed harness desktop apps (OpenCode, ChatGPT, Claude, Codex, DeepSeek, Gemini — desktop apps are reported for awareness and receive no managed stubs). It then installs the signed package, attaches the harnesses, configures the tool runtime, and tells you exactly how to request a consent-gated Podman install (`--install-podman`) if you want the optional container runtime.
 
 Restart your harness afterwards and ask it to load the `cos-start` skill. **Use synthetic/non-sensitive data only in this beta.**
 
