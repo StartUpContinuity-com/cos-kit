@@ -1,0 +1,22 @@
+test_blocked_service_and_egress (test_runtime.Runtime.test_blocked_service_and_egress) ... ok
+test_capability_disable_cascade_and_reactivate (test_runtime.Runtime.test_capability_disable_cascade_and_reactivate) ... ok
+test_credential_cache_never_plaintext (test_runtime.Runtime.test_credential_cache_never_plaintext) ... ok
+test_credentials_wrong_key_origin_expiry_revocation_tamper (test_runtime.Runtime.test_credentials_wrong_key_origin_expiry_revocation_tamper) ... ok
+test_foreign_container_never_touched (test_runtime.Runtime.test_foreign_container_never_touched) ... ok
+test_gateway_quarantines_response (test_runtime.Runtime.test_gateway_quarantines_response) ... ok
+test_manifest_and_generated_files (test_runtime.Runtime.test_manifest_and_generated_files) ... ok
+test_manifest_cycle_and_network_denial (test_runtime.Runtime.test_manifest_cycle_and_network_denial) ... ok
+test_multiple_breaches_same_incident (test_runtime.Runtime.test_multiple_breaches_same_incident) ... ok
+test_mutable_image_rejected (test_runtime.Runtime.test_mutable_image_rejected) ... ok
+test_no_image_no_start (test_runtime.Runtime.test_no_image_no_start) ... ok
+test_office_worker_local_generation (test_runtime.Runtime.test_office_worker_local_generation) ... ok
+test_policy_fail_closed (test_runtime.Runtime.test_policy_fail_closed) ... ok
+test_readonly_no_initialisation_and_schema_drift (test_runtime.Runtime.test_readonly_no_initialisation_and_schema_drift) ... ok
+test_rootless_private_valkey_command (test_runtime.Runtime.test_rootless_private_valkey_command) ... ok
+test_strict_tool_contracts (test_runtime.Runtime.test_strict_tool_contracts) ... ok
+test_valkey_session_uses_stdin (test_runtime.Runtime.test_valkey_session_uses_stdin) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 22.383s
+
+OK

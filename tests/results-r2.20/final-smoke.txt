@@ -1,0 +1,11 @@
+test_rootless_private_valkey_command (test_runtime.Runtime.test_rootless_private_valkey_command) ... ok
+test_manifest_and_generated_files (test_runtime.Runtime.test_manifest_and_generated_files) ... ok
+test_gateway_quarantines_response (test_runtime.Runtime.test_gateway_quarantines_response) ... ok
+test_policy_fail_closed (test_runtime.Runtime.test_policy_fail_closed) ... ok
+test_readonly_no_initialisation_and_schema_drift (test_runtime.Runtime.test_readonly_no_initialisation_and_schema_drift) ... ok
+test_signed_install_all_and_portable_skill (test_lifecycle.Lifecycle.test_signed_install_all_and_portable_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 27.068s
+
+OK

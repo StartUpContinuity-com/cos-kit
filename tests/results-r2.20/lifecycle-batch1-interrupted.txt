@@ -1,0 +1,8 @@
+test_adopt_r1_with_data (test_lifecycle.Lifecycle.test_adopt_r1_with_data) ... ok
+test_bootstrap_recovery (test_lifecycle.Lifecycle.test_bootstrap_recovery) ... ok
+test_busy_lock_blocks_update (test_lifecycle.Lifecycle.test_busy_lock_blocks_update) ... ok
+test_journal_recovery (test_lifecycle.Lifecycle.test_journal_recovery) ... ok
+test_newer_schema_blocks_upgrade (test_lifecycle.Lifecycle.test_newer_schema_blocks_upgrade) ... ok
+test_payload_tamper_preserves_active (test_lifecycle.Lifecycle.test_payload_tamper_preserves_active) ... ok
+test_plan_no_writes (test_lifecycle.Lifecycle.test_plan_no_writes) ... ok
+test_repair_builtin_release_and_missing_adapter (test_lifecycle.Lifecycle.test_repair_builtin_release_and_missing_adapter) ... 

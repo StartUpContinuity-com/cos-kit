@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "capabilities": {
+    "workspaces": [],
+    "strategy": [
+      "workspaces"
+    ],
+    "projects": [
+      "workspaces"
+    ],
+    "intelligence": [
+      "strategy",
+      "projects"
+    ],
+    "context": [
+      "workspaces"
+    ],
+    "execution": [
+      "context"
+    ],
+    "learning": [
+      "execution"
+    ],
+    "assurance": [],
+    "skills": [],
+    "integrations": [
+      "execution"
+    ],
+    "governance": [],
+    "portability": [],
+    "god": [
+      "intelligence",
+      "governance"
+    ],
+    "tools": [
+      "execution",
+      "governance"
+    ],
+    "credentials": [
+      "governance"
+    ],
+    "memory": [
+      "context",
+      "governance"
+    ],
+    "research": [
+      "learning",
+      "assurance",
+      "memory"
+    ]
+  },
+  "skills": {
+    "cos-start": "workspaces",
+    "cos-ogsm": "strategy",
+    "cos-projects": "projects",
+    "cos-god": "god",
+    "cos-context": "context",
+    "cos-assurance": "assurance",
+    "cos-learning": "learning",
+    "cos-portability": "portability",
+    "cos-skills": "skills",
+    "cos-tools": "tools",
+    "cos-memory": "memory",
+    "cos-research": "research"
+  },
+  "entities": {
+    "workspace": "workspaces",
+    "objective": "strategy",
+    "goal": "strategy",
+    "discussion": "strategy",
+    "strategy": "strategy",
+    "project": "projects",
+    "metric": "intelligence",
+    "observation": "intelligence",
+    "finding": "intelligence",
+    "decision": "governance",
+    "task_contract": "execution",
+    "learning": "learning"
+  }
+}

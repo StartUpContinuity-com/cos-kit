@@ -1,0 +1,26 @@
+COS Kit public beta 2.40.0 (sequence 241) — published build evidence, 2026-12-15
+Base: COS Kit R2.40 (2.4.0) payload. All 38 release payload files are byte-identical to the
+R2.40 release except release/core/cos.py, whose only change is the embedded release version
+constant ('2.4.0' -> '2.40.0'). install.py is byte-identical to R2.40 (installer_sha256
+matches the R2.40 manifest). The release manifest was regenerated for 2.40.0 and signed with
+the publisher Ed25519 key (release.sig; public key shipped as cos-kit-public.pem).
+Excluded from this public build versus the private R2.40 kit: private seller tooling
+(commercial/), internal reference archives and assessment documents (reference/*, including
+historical ZIP archives, the R1.01 DOCX and UI prototypes). The reference/legacy-r1 R1
+installer and runtime remain because the lifecycle regression suite uses them for legacy
+adoption tests; their commercial and documentation subfolders are excluded.
+Verification performed on this exact tree (Linux, Python 3.14.4):
+1. Manifest integrity: all 38 payload digests and the installer digest re-verified;
+   signature verified through the kit's own install.verify_package (expiry check on).
+2. Negative test: install without a public key or --development-unsigned is REFUSED.
+3. Signed install into a fresh isolated home: trust=signed, zero adapter conflicts,
+   status 2.40.0/schema 1, kit doctor reports no problems, 17 capabilities all protected
+   and effective, tool catalogue loads, host discovery stub written for the requested host.
+4. Synthetic test drive (tools/test_drive.py): PASS, exit 0; retained home under /tmp.
+5. Full regression suite (python3 -m unittest discover -s tests): Ran 55 tests - OK
+   (38.0-38.6 s on this machine; the R2.40 evidence baseline ran the same 55 tests).
+Not production certified. Mandatory open gates: live five-host qualification, reviewed
+digest-pinned container images (browser/search/Temporal/EverOS blocked), provider OAuth,
+independent security review, dual-slot recovery, migrations/TUF, commercial controls.
+Use synthetic/non-sensitive data only. See docs/RELEASE-GATES-R2.20.md,
+docs/RELEASE-GATES-R2.30.md and docs/FINAL-REVIEW-R2.40.md.

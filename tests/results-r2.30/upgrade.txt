@@ -1,0 +1,5 @@
+PASS actual R2.20 -> R2.30 unsigned upgrade: existing workspace and client file retained
+PASS 17 protected capabilities and both skill stubs across five harness locations
+PASS memory and experiment files included in portable snapshot
+PASS rollback cannot remove protected capability identities
+PASS portable snapshot restored new memory and research records on new home

@@ -1,0 +1,9 @@
+ARG BASE
+FROM ${BASE}
+# Only build using an audited, locally provided, hash-pinned wheelhouse.
+COPY requirements.lock /opt/cos/requirements.lock
+COPY wheelhouse /opt/cos/wheelhouse
+RUN python3 -m pip install --no-index --find-links=/opt/cos/wheelhouse --require-hashes -r /opt/cos/requirements.lock && rm -rf /opt/cos/wheelhouse
+COPY worker.py /opt/cos/worker.py
+USER 65532:65532
+ENTRYPOINT ["python3","-I","/opt/cos/worker.py"]

@@ -1,0 +1,8 @@
+test_repair_builtin_release_and_missing_adapter (test_lifecycle.Lifecycle.test_repair_builtin_release_and_missing_adapter) ... ok
+test_repair_does_not_overwrite_edited_stub (test_lifecycle.Lifecycle.test_repair_does_not_overwrite_edited_stub) ... ok
+test_signed_install_all_and_portable_skill (test_lifecycle.Lifecycle.test_signed_install_all_and_portable_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 16.731s
+
+OK

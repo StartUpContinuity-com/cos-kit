@@ -1,0 +1,3 @@
+test_upgrade_rollback_data_survives_and_anti_replay ... ok
+Ran 1 test in 15.225s
+OK

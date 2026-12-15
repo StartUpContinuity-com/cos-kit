@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "platform": "linux/amd64",
+  "images": {
+    "mermaid": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "bpmn": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "excalidraw": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "kroki": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "playwright": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "searxng": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "gotenberg": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "docling": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "office": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "analytics": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "ocrmypdf": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "tika": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "qdrant": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "ollama": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "jupyter": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "duckdb": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "restic": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "valkey": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "temporal": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "opa": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "probe": {
+      "reference": null,
+      "qualification": "unverified"
+    },
+    "everos": {
+      "reference": null,
+      "qualification": "unverified"
+    }
+  }
+}

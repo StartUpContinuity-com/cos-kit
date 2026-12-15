@@ -1,0 +1,13 @@
+test_disable_preserves_records (test_evolution.Evolution.test_disable_preserves_records) ... ok
+test_everos_interchange_requires_review (test_evolution.Evolution.test_everos_interchange_requires_review) ... ok
+test_holdout_rejects_overfit_candidate (test_evolution.Evolution.test_holdout_rejects_overfit_candidate) ... ok
+test_memory_integrity (test_evolution.Evolution.test_memory_integrity) ... ok
+test_memory_review_and_scope (test_evolution.Evolution.test_memory_review_and_scope) ... ok
+test_memory_secret_and_scope_rejected (test_evolution.Evolution.test_memory_secret_and_scope_rejected) ... ok
+test_research_rejects_arbitrary_code_and_tampering (test_evolution.Evolution.test_research_rejects_arbitrary_code_and_tampering) ... ok
+test_research_selects_and_finalises (test_evolution.Evolution.test_research_selects_and_finalises) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.148s
+
+OK

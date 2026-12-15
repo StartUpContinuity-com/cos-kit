@@ -1,0 +1,16 @@
+COS Kit
+Copyright 2026 StartUp Continuity
+
+This product includes software developed by StartUp Continuity
+(https://startupcontinuity.com).
+
+StartUp Continuity and COS Kit are trademarks of StartUp Continuity.
+The Apache License, Version 2.0 (see LICENSE) does not grant trademark
+rights; nominal use to refer to this software is fine.
+
+Runtime dependencies you install yourself (cryptography, python-docx,
+python-pptx, openpyxl) remain under their own licences. The optional
+container tool runtime references upstream images (Valkey, OPA, Kroki
+companions and others) that are not distributed with this repository and
+carry their own licences; nothing is pulled or started until you supply a
+reviewed image lock.

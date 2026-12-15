@@ -1,0 +1,5 @@
+ARG BASE
+FROM ${BASE}
+COPY probe.py /opt/cos/probe.py
+USER 65532:65532
+ENTRYPOINT ["python3","-I","/opt/cos/probe.py"]

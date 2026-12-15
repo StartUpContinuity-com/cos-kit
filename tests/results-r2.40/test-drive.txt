@@ -1,0 +1,20 @@
+Isolated test home: /tmp/cos-test-drive-s_bcxjdz
+{
+  "status": "PASS",
+  "home": "/tmp/cos-test-drive-s_bcxjdz",
+  "launcher": "/tmp/cos-test-drive-s_bcxjdz/.local/cos-kit/bin/cos-kit.py",
+  "objective": "OBJ-abb02a9aa228",
+  "child": "OBJ-6ca1241c90a4",
+  "finding": "FND-597a18e93464",
+  "research": {
+    "baseline_holdout_mae": 1,
+    "candidate_holdout_mae": 0.0,
+    "candidate": "trend3",
+    "verdict": "candidate-for-review",
+    "production_promotion": false
+  },
+  "snapshot": "/tmp/cos-test-drive-s_bcxjdz/.local/cos-kit/backups/portable-dc0fa78578e14fba92663a1c73f40951",
+  "export": "/tmp/cos-test-drive-s_bcxjdz/.local/cos-kit/exports/export-198ee7612df5",
+  "protected_capabilities": 17,
+  "note": "Synthetic CLI walkthrough only; no real harness or containers invoked. Directory retained for review."
+}

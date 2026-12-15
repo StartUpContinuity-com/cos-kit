@@ -1,0 +1,23 @@
+# Input only; publisher must generate a hash-locked per-platform transitive wheel lock.
+python-docx
+python-pptx
+openpyxl
+pypdf
+jinja2
+pillow
+reportlab
+matplotlib
+pandas
+polars
+numpy
+scipy
+statsmodels
+scikit-learn
+duckdb
+ortools
+networkx
+simpy
+plotly
+nbclient
+nbformat
+ipykernel

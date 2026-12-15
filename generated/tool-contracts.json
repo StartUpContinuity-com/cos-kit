@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "load_order": [
+    "mermaid",
+    "bpmn",
+    "excalidraw",
+    "kroki",
+    "playwright",
+    "searxng",
+    "gotenberg",
+    "docling",
+    "office",
+    "analytics",
+    "ocrmypdf",
+    "tika",
+    "qdrant",
+    "ollama",
+    "jupyter",
+    "duckdb",
+    "restic",
+    "valkey",
+    "temporal",
+    "opa",
+    "probe",
+    "everos"
+  ],
+  "operations": [
+    {
+      "id": "diagram.render",
+      "service": "kroki",
+      "effect": "local-processing",
+      "handler": "diagram",
+      "status": "candidate"
+    },
+    {
+      "id": "pdf.convert",
+      "service": "gotenberg",
+      "effect": "local-processing",
+      "handler": "pdf",
+      "status": "candidate"
+    },
+    {
+      "id": "document.extract",
+      "service": "docling",
+      "effect": "local-processing",
+      "handler": "docling",
+      "status": "candidate"
+    },
+    {
+      "id": "document.text",
+      "service": "tika",
+      "effect": "local-processing",
+      "handler": "tika",
+      "status": "candidate"
+    },
+    {
+      "id": "office.create",
+      "service": "office",
+      "effect": "local-processing",
+      "handler": "office",
+      "status": "candidate"
+    },
+    {
+      "id": "analytics.summary",
+      "service": "analytics",
+      "effect": "local-processing",
+      "handler": "analytics",
+      "status": "candidate"
+    },
+    {
+      "id": "duckdb.summary",
+      "service": "duckdb",
+      "effect": "local-processing",
+      "handler": "analytics",
+      "status": "candidate"
+    },
+    {
+      "id": "ocr.pdf",
+      "service": "ocrmypdf",
+      "effect": "local-processing",
+      "handler": "ocr",
+      "status": "candidate"
+    },
+    {
+      "id": "knowledge.collections",
+      "service": "qdrant",
+      "effect": "read",
+      "handler": "qdrant",
+      "status": "candidate"
+    },
+    {
+      "id": "model.list",
+      "service": "ollama",
+      "effect": "read",
+      "handler": "ollama",
+      "status": "candidate"
+    },
+    {
+      "id": "policy.health",
+      "service": "opa",
+      "effect": "read",
+      "handler": "opa",
+      "status": "candidate"
+    },
+    {
+      "id": "web.search",
+      "service": "searxng",
+      "effect": "external",
+      "handler": null,
+      "status": "blocked"
+    },
+    {
+      "id": "browser.interact",
+      "service": "playwright",
+      "effect": "external",
+      "handler": null,
+      "status": "blocked"
+    },
+    {
+      "id": "notebook.execute",
+      "service": "jupyter",
+      "effect": "execution",
+      "handler": null,
+      "status": "operator-only"
+    },
+    {
+      "id": "backup.encrypted",
+      "service": "restic",
+      "effect": "write",
+      "handler": null,
+      "status": "operator-only"
+    },
+    {
+      "id": "workflow.submit",
+      "service": "temporal",
+      "effect": "write",
+      "handler": null,
+      "status": "blocked"
+    },
+    {
+      "id": "credentials.session",
+      "service": "valkey",
+      "effect": "sensitive",
+      "handler": null,
+      "status": "operator-only"
+    },
+    {
+      "id": "memory.extract",
+      "service": "everos",
+      "effect": "local-processing",
+      "handler": null,
+      "status": "blocked"
+    }
+  ]
+}

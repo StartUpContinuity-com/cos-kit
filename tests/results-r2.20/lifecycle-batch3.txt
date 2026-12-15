@@ -1,0 +1,9 @@
+test_skill_version_and_symlink_reject (test_lifecycle.Lifecycle.test_skill_version_and_symlink_reject) ... ok
+test_snapshot_restore_new_home_and_no_overwrite (test_lifecycle.Lifecycle.test_snapshot_restore_new_home_and_no_overwrite) ... ok
+test_tamper_and_unsigned_rejected (test_lifecycle.Lifecycle.test_tamper_and_unsigned_rejected) ... ok
+test_upgrade_rollback_data_survives_and_anti_replay (test_lifecycle.Lifecycle.test_upgrade_rollback_data_survives_and_anti_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 30.158s
+
+OK

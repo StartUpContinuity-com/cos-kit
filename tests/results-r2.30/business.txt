@@ -1,0 +1,17 @@
+test_cas_and_immutable_evidence (test_business_core.Core.test_cas_and_immutable_evidence) ... ok
+test_cascade_and_duplicate (test_business_core.Core.test_cascade_and_duplicate) ... ok
+test_cross_objective_discussion (test_business_core.Core.test_cross_objective_discussion) ... ok
+test_export_backup_restore (test_business_core.Core.test_export_backup_restore) ... ok
+test_goal_discussion_strategy (test_business_core.Core.test_goal_discussion_strategy) ... ok
+test_invalid_cascade_transaction (test_business_core.Core.test_invalid_cascade_transaction) ... ok
+test_invalid_values (test_business_core.Core.test_invalid_values) ... ok
+test_monitor_unknown_stale_dedup (test_business_core.Core.test_monitor_unknown_stale_dedup) ... ok
+test_ranking_math_and_ties (test_business_core.Core.test_ranking_math_and_ties) ... ok
+test_refuse_newer_schema (test_business_core.Core.test_refuse_newer_schema) ... ok
+test_task_and_learning_limits (test_business_core.Core.test_task_and_learning_limits) ... ok
+test_workspaces_context (test_business_core.Core.test_workspaces_context) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.107s
+
+OK
