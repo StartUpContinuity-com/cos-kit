@@ -1,0 +1,88 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — Post-implementation review
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A benefits-realisation and lessons review one to two years after go-live.
+keyword: cos-kit-template
+keyword: governance
+%PMD:body
+# {{PROJECT_NAME}} — Post-implementation review draft
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+Run the review roughly one to two years after go-live (UK Gate 5 practice): is the service performing, and are the business-case benefits actually being realised, with evidence? Every lesson ends as an actionable recommendation with an owner and a target date, and feeds back into standards, templates and estimation. The loop must close.
+:::
+
+## Review summary
+
+- Go-live date: {{GOLIVE_DATE}}
+- Review date: {{REVIEW_DATE}}
+- Reviewer: {{REVIEWER}}
+- Overall verdict: {{VERDICT}}
+
+## Benefits realisation
+
+Planned versus actual, each with evidence. A benefit without evidence is an opinion.
+
+| Benefit (from business case) | Planned | Actual to date | Evidence | Owner | Verdict |
+|:--|--:|--:|:--|:--|:--|
+| {{BENEFIT}} | {{PLANNED}} | {{ACTUAL}} | {{EVIDENCE}} | {{OWNER}} | {{VERDICT}} |
+
+## Service performance
+
+Is the delivered service performing as intended? Compare operational measures with the targets set at approval.
+
+| Measure | Target | Actual | Verdict |
+|:--|--:|--:|:--|
+| {{MEASURE}} | {{TARGET}} | {{ACTUAL}} | {{VERDICT}} |
+
+## User feedback
+
+Satisfaction evidence and the feedback mechanisms now in place.
+
+## Lessons
+
+For each significant lesson: the context, what happened, the impact, the causes, the corrective action taken, and the transferable lesson.
+
+| Context and event | Impact | Root causes | Corrective actions | Lesson |
+|:--|:--|:--|:--|:--|
+| {{CONTEXT_EVENT}} | {{IMPACT}} | {{CAUSES}} | {{ACTIONS}} | {{LESSON}} |
+
+## Actions
+
+Every recommendation leaves this review with an owner and a target date.
+
+| Action | Owner | Target date | Feeds into |
+|:--|:--|:--|:--|
+| {{ACTION}} | {{OWNER}} | {{DATE}} | {{TARGET_ARTIFACT}} |
+
+## Recommendations into standards
+
+Which templates, estimation factors, or ways of working change as a result of this review.
+
+::: note
+Structure follows UK Gate 5 Operations Review and Benefits Realisation practice (Contains public sector information licensed under the Open Government Licence v3.0) and NASA lessons-learned record structure (public domain). COS Kit template post-implementation-review v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

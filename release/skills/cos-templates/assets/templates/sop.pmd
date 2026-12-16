@@ -1,0 +1,102 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — Standard operating procedure
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A controlled, versioned procedure with one-action steps and retained records.
+keyword: cos-kit-template
+keyword: governance
+%PMD:body
+# {{PROCESS_NAME}} — Standard operating procedure draft
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+One action per numbered step, imperative voice. A step without a retained record is untestable: name the record each control step produces. Roles are functions, not names. The procedure is written at the competence level of the person performing it, reviewed on a defined cycle, and version-controlled with approval. ISO 9001 clause 8.1 documented-information practice.
+:::
+
+## Document control
+
+| Field | Value |
+|:--|:--|
+| Document ID | SOP-{{ID}} |
+| Version | {{VERSION}} |
+| Effective date | {{DATE}} |
+| Process owner | {{OWNER}} |
+| Approved by | {{APPROVER}} |
+| Next review | {{REVIEW_DATE}} |
+
+## Purpose
+
+## Scope and exclusions
+
+## Definitions
+
+| Term | Definition |
+|:--|:--|
+| {{TERM}} | {{DEFINITION}} |
+
+## Roles and responsibilities
+
+| Function | Responsibility |
+|:--|:--|
+| {{FUNCTION}} | {{RESPONSIBILITY}} |
+
+## Prerequisites
+
+Tools, access, training or safety requirements before starting.
+
+## Procedure
+
+1. {{STEP_ONE_ACTION}} Record: {{RECORD}}.
+2. {{STEP_ACTION}} Record: {{RECORD}}.
+3. Decision point: {{CONDITION}} — if yes go to step {{STEP}}, if no go to step {{STEP}}.
+4. {{STEP_ACTION}} Record: {{RECORD}}.
+
+## Controls and checkpoints
+
+| Checkpoint | Requirement | Record retained | Frequency |
+|:--|:--|:--|:--|
+| {{CHECKPOINT}} | {{REQUIREMENT}} | {{RECORD}} | {{FREQUENCY}} |
+
+## References
+
+- {{REFERENCE}}
+
+## Revision history
+
+| Version | Date | Author | Approver | Change summary |
+|:--|:--|:--|:--|:--|
+| {{VERSION}} | {{DATE}} | {{AUTHOR}} | {{APPROVER}} | {{SUMMARY}} |
+
+## Approval
+
+| Function | Name | Signature | Date |
+|:--|:--|:--|:--|
+| Process owner | {{NAME}} | | |
+| Quality approver | {{NAME}} | | |
+
+::: note
+Structure follows ISO 9001 quality-management documented-information practice (standard cited, clause reference only; structure reference only) and common QMS SOP conventions. COS Kit template sop v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

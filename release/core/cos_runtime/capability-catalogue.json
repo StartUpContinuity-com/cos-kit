@@ -59,6 +59,9 @@
     "cos-learning": "learning",
     "cos-portability": "portability",
     "cos-skills": "skills",
+    "cos-templates": "skills",
+    "cos-consulting": "skills",
+    "cos-brand": "skills",
     "cos-tools": "tools",
     "cos-memory": "memory",
     "cos-research": "research"

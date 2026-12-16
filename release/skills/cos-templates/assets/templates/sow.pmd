@@ -1,0 +1,95 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — Statement of work
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A performance-based statement of work with accepted-delivable payment conditions.
+keyword: cos-kit-template
+keyword: commercial
+%PMD:body
+# {{PROJECT_NAME}} — Statement of work draft
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+State exactly what is required: deliverables, due dates, and the acceptance criteria that constitute what must be delivered for payment. Write performance-based wording: outcomes, not methods. Exclusions are explicit. The change process is agreed before signature, not after the first disagreement.
+:::
+
+## Background and purpose
+
+## Scope
+
+### Inclusions
+
+### Exclusions
+
+Explicit exclusions; ambiguous scope is the most expensive clause in any contract.
+
+## Deliverables and acceptance criteria
+
+| # | Deliverable | Acceptance criteria | Due |
+|:--|:--|:--|:--|
+| D1 | {{DELIVERABLE}} | {{ACCEPTANCE_CRITERIA}} | {{DATE}} |
+
+## Period of performance and milestones
+
+- Start: {{START_DATE}}
+- End: {{END_DATE}}
+- Milestones: {{MILESTONES}}
+
+## Place of performance
+
+## Roles and responsibilities
+
+| Party | Role | Responsibility |
+|:--|:--|:--|
+| {{PARTY}} | {{ROLE}} | {{RESPONSIBILITY}} |
+
+## Constraints and assumptions
+
+## Compliance and standards
+
+## Compensation and payment schedule
+
+Payments are tied to accepted deliverables, not to effort.
+
+| Milestone | Payment | Condition |
+|:--|--:|:--|
+| {{MILESTONE}} | {{AMOUNT}} | Acceptance of {{DELIVERABLE}} |
+
+## Acceptance process
+
+Who reviews, against what criteria, within how many working days, and what happens on rejection.
+
+## Change process
+
+How scope, schedule or cost changes are proposed, assessed and approved.
+
+## Attachments
+
+- {{ATTACHMENT}}
+
+::: note
+Structure follows US federal SOW guidance (FGDC, US government publication) and common procurement practice (structure reference only). COS Kit template sow v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

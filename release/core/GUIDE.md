@@ -24,3 +24,6 @@ Use `assurance` to load the 52-control catalogue and original test scenarios. Th
 
 ## Memory and research (R2.30)
 `memory propose WORKSPACE FILE`, `memory approve WORKSPACE ID DIGEST`, `memory search WORKSPACE QUERY`, `memory revoke WORKSPACE ID DIGEST`, `memory import-everos WORKSPACE FILE` (reviewed COS interchange only). `research create WORKSPACE FILE --budget 4`, `research trial ID mean3|mean5|trend3|trend5` (choose one method), `research show ID`, `research finalise ID`. Local fixed forecast benchmark only. No GPU, external memory service or automatic promotion.
+
+## Document templates (R2.42)
+For business documents (business case, project charter, RAID, risk register, OGSM one-pager, QBR, decision record and related), load the `cos-templates` skill and follow it: `kit skill read cos-templates` returns the canonical instructions plus the resource directory; `assets/templates/index.json` lists every template with its standard basis. Produce documents by copying the chosen `.pmd` text and replacing `{{PLACEHOLDER}}` fields with evidence; never invent facts, approvals or figures, and leave unknowns visible as open questions. Keep section order; align numbers with the kit's objective/goal/strategy/metric records and state the record IDs. Do not execute the skill's scripts without explicit user approval.

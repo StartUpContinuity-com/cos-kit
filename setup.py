@@ -84,4 +84,5 @@ def main():
         say('  These are unrecognised to COS Kit; nothing is integrated or modified for them.')
     say('Next: restart your harness and ask it to load the cos-start skill.')
     say('Verify with: python3 "'+str(launcher)+'" kit doctor')
+    say('Optional brand alignment: give your agent a website link, CSS file or example document and ask it to run the cos-brand skill (it asks before any network fetch). Skipping is fine.')
 if __name__=='__main__':main()

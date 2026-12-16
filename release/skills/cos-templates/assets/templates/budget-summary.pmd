@@ -1,0 +1,80 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — Budget and forecast summary
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A one-page budget-versus-actual summary with formula-checked variance and five-level commentary.
+keyword: cos-kit-template
+keyword: finance
+%PMD:body
+# {{ORG_OR_PROJECT}} — Budget and forecast summary draft
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+One page. Variance is actual minus budget; variance percentage is variance over budget. Favourable and unfavourable flips between revenue and cost lines — state the orientation here: {{FU_ORIENTATION}}. A materiality threshold is stated up front; every material variance gets five-level commentary: what happened, why, impact and outlook, action, when back on track. Number cells in the typed table below are formula-checked: enter budget, forecast and actual only; variance cells stay empty and are computed by the viewer or the pmd recalc command. Numbers use a point decimal and exactly two decimals, no thousands separators.
+:::
+
+## Reporting period
+
+- Period: {{PERIOD}}
+- Materiality threshold: {{MATERIALITY}}
+- Prepared by: {{PREPARER}}, approved by: {{APPROVER}}
+
+## Summary table
+
+::: table {#budget header-columns=1}
+:: column {name=line}
+:: column {name=budget type=number decimals=2 unit=GBP}
+:: column {name=forecast type=number decimals=2 unit=GBP}
+:: column {name=actual type=number decimals=2 unit=GBP}
+:: column {name=variance type=number decimals=2 unit=GBP is="actual - budget"}
+:: column {name=variance_pct type=number decimals=1 is="round(variance / budget * 100, 1)"}
+
+| Line | Budget | Forecast | Actual | Variance | Var % |
+|:--|--:|--:|--:|--:|--:|
+| {{REVENUE_LINE}} | | | | | |
+| {{DIRECT_COST_LINE}} | | | | | |
+| {{OPEX_LINE}} | | | | | |
+| {{CAPEX_LINE}} | | | | | |
+| Total | < | < | | | |
+
+Rows grouped as revenue, direct costs, operating expenditure, capital expenditure and headcount. The total row joins the label across the budget and forecast columns; enter its actual, and the variance columns compute.
+:::
+
+## Commentary on material variances
+
+One commentary block per variance beyond the materiality threshold, in five levels (ICAEW standard): what happened, why, impact and outlook, action, when back on track.
+
+| Line | Variance | What happened | Why | Impact and outlook | Action | Back on track |
+|:--|--:|:--|:--|:--|:--|:--|
+| {{LINE}} | {{VARIANCE}} | {{WHAT}} | {{WHY}} | {{OUTLOOK}} | {{ACTION}} | {{DATE}} |
+
+## Rolling forecast
+
+How the forecast changed since last period and the single biggest driver of the change.
+
+::: note
+Structure follows professional budget-versus-actual reporting practice and the ICAEW five-level commentary standard for variance analysis (professional body guidance, structure reference only). COS Kit template budget-summary v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

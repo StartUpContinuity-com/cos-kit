@@ -1,0 +1,61 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — RACI matrix
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A one-accountable-per-task responsibility matrix.
+keyword: cos-kit-template
+keyword: delivery
+%PMD:body
+# {{PROJECT_NAME}} — RACI matrix
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+One and only one Accountable role per row: if two roles are accountable, no one is accountable. Every row has at least one Responsible. Roles, not names, in the column headers. Consulted happens before the decision; informed happens after. Validate the matrix with the named role-holders, then re-validate when the team or operating model changes.
+:::
+
+## Roles
+
+| Code | Role | Person |
+|:--|:--|:--|
+| {{CODE}} | {{ROLE}} | {{PERSON}} |
+
+## Matrix
+
+| Task or decision | {{ROLE_1}} | {{ROLE_2}} | {{ROLE_3}} | {{ROLE_4}} |
+|:--|:--|:--|:--|:--|
+| {{TASK}} | {{CELL}} | {{CELL}} | {{CELL}} | {{CELL}} |
+
+Legend: R does the work; A owns the outcome and makes the final decision (exactly one per row); C is consulted before; I is informed after.
+
+## Validation
+
+- Validated with role-holders on: {{VALIDATION_DATE}}
+- Dual-accountability rows escalated: {{ESCALATED_ROWS}}
+- Next review: {{NEXT_REVIEW}}
+
+::: note
+Standard RACI practice (one-A rule per common PM guidance; structure reference only). COS Kit template raci-matrix v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

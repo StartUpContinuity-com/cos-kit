@@ -1,0 +1,71 @@
+%PMD-0.1
+%PMD:meta
+title: {{PROJECT_NAME}} — Stakeholder analysis and engagement plan
+author: {{AUTHOR}}
+date: {{DOC_DATE}}
+lang: en
+subject: A power-interest stakeholder map with an owned engagement plan.
+keyword: cos-kit-template
+keyword: engagement
+%PMD:body
+# {{PROJECT_NAME}} — Stakeholder analysis and engagement plan draft
+
+::: guidance
+Template use: work on a copy; replace every {{PLACEHOLDER}}; set the meta block (title, author, date, subject); keep heading order; replace or delete each guidance block; keep "Not applicable - <reason>" where a section genuinely does not apply. PMD 0.1 draft format: preview in a PMD viewer or export PDF with the pmd tool.
+
+Map power against interest (Mendelow, 1991): high power and high interest — manage closely; high power, low interest — keep satisfied; low power, high interest — keep informed; low and low — monitor. Record current and desired stance per stakeholder (unaware, resistant, neutral, supportive, leading). Do not over-engage the low-power quadrants. Re-map at phase gates and scope changes.
+:::
+
+## Stakeholder register
+
+| Stakeholder | Role | Interest (what they care about) | Power (H, M, L) | Interest (H, M, L) | Current stance | Desired stance |
+|:--|:--|:--|:--|:--|:--|:--|
+| {{STAKEHOLDER}} | {{ROLE}} | {{INTEREST}} | {{POWER}} | {{INTEREST_LEVEL}} | {{CURRENT}} | {{DESIRED}} |
+
+## Power-interest map
+
+List each stakeholder under its quadrant, with the standard strategy for that quadrant.
+
+| Quadrant | Strategy | Stakeholders |
+|:--|:--|:--|
+| High power, high interest | Manage closely | {{STAKEHOLDERS}} |
+| High power, low interest | Keep satisfied | {{STAKEHOLDERS}} |
+| Low power, high interest | Keep informed | {{STAKEHOLDERS}} |
+| Low power, low interest | Monitor | {{STAKEHOLDERS}} |
+
+## Engagement plan
+
+Quadrant-appropriate, one owner per key stakeholder, with actions that move current stance to desired stance.
+
+| Stakeholder | Engagement strategy | Route | Cadence | Owner | Next action |
+|:--|:--|:--|:--|:--|:--|
+| {{STAKEHOLDER}} | {{STRATEGY}} | {{ROUTE}} | {{CADENCE}} | {{OWNER}} | {{ACTION}} |
+
+## Review
+
+- Map last re-drawn: {{DATE}}
+- Next re-map trigger: phase gate {{GATE}} or scope change {{TRIGGER}}
+
+::: note
+Structure follows Mendelow's power-interest matrix (Mendelow, A., 1991, cited academically) and PMBOK stakeholder engagement practice (structure reference only). COS Kit template stakeholder-analysis v1. Replace every {{PLACEHOLDER}} and remove the guidance blocks before issuing.
+:::
+%PMD:style
+@page { size: A4; margin: 22mm 20mm;
+  @top-right { content: meta(title); font-size: 8.5pt; color: #666666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8.5pt; color: #666666; } }
+@page :first { @top-right { content: none; } }
+
+h1 { font-size: 19pt; break-after: avoid; }
+h2 { font-size: 13.5pt; margin-top: 1.3em; break-after: avoid; }
+h3 { font-size: 11.5pt; margin-top: 1em; break-after: avoid; }
+p { line-height: 1.4; }
+
+table { font-feature-settings: "tnum"; border-top: 1pt solid #333333; border-bottom: 1pt solid #333333; width: 100%; }
+th { border-bottom: 0.5pt solid #333333; }
+th, td { padding: 3pt 6pt; }
+caption { font-size: 0.9em; font-style: italic; color: #555555; }
+
+guidance { border: 0.5pt solid #b8901f; background-color: #fff8ea; padding: 6pt 9pt; font-size: 0.92em; color: #6a5200; }
+note { border-inline-start: 2pt solid #2e6e5a; background-color: #eef5f2; padding: 6pt 10pt; }
+blockquote { font-style: italic; color: #555555; }
+%PMD:end

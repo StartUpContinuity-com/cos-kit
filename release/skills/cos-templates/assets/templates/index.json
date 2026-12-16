@@ -1,0 +1,350 @@
+[
+  {
+    "id": "brd",
+    "title": "Business requirements document",
+    "family": "commercial",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Specifying business outcomes before solution selection.",
+    "standard_basis": [
+      {
+        "label": "MoSCoW prioritisation (Agile Business Consortium)",
+        "url": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization"
+      }
+    ],
+    "file": "brd.pmd"
+  },
+  {
+    "id": "sow",
+    "title": "Statement of work",
+    "family": "commercial",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Commissioning external work; procurement documentation.",
+    "standard_basis": [
+      {
+        "label": "FGDC Understanding a Statement of Work (US government publication)",
+        "url": "http://www.fgdc.gov/geospatial-lob/smartbuy/understanding-statement-of-work.pdf"
+      }
+    ],
+    "file": "sow.pmd"
+  },
+  {
+    "id": "project-charter",
+    "title": "Project charter",
+    "family": "delivery",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Kicking off a project; authorising scope, budget and authority.",
+    "standard_basis": [
+      {
+        "label": "PMBOK charter content (structure reference only)",
+        "url": "https://www.pmi.org/learning/library/charter-selling-project-7473"
+      },
+      {
+        "label": "NASA programme management NPR 1152 (public domain)",
+        "url": "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_1152_0001_/N_PR_1152_0001_.pdf"
+      }
+    ],
+    "file": "project-charter.pmd"
+  },
+  {
+    "id": "project-plan",
+    "title": "Project plan",
+    "family": "delivery",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Planning an approved project; baselining schedule and cost.",
+    "standard_basis": [
+      {
+        "label": "PMBOK project management plan components (structure reference only)",
+        "url": "https://www.pearsonitcertification.com/articles/article.aspx?p=3178907&seqNum=5"
+      },
+      {
+        "label": "Green Book management case delivery-plan practice (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/guidance-on-developing-business-cases/guidance-on-developing-business-cases-for-projects-and-programmes"
+      }
+    ],
+    "file": "project-plan.pmd"
+  },
+  {
+    "id": "raci-matrix",
+    "title": "RACI matrix",
+    "family": "delivery",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Clarifying decision and execution rights at initiation or after reorganisation.",
+    "standard_basis": [
+      {
+        "label": "RACI roles and responsibilities guidance (one-A rule)",
+        "url": "https://learn.microsoft.com/zh-cn/agents/center-of-excellence/roles-responsibilities"
+      },
+      {
+        "label": "UN ECA project management RACI guide",
+        "url": "https://repository.uneca.org/bitstream/handle/10855/49331/b12023152.pdf"
+      }
+    ],
+    "file": "raci-matrix.pmd"
+  },
+  {
+    "id": "raid-log",
+    "title": "RAID log",
+    "family": "delivery",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Running project hygiene; weekly review and phase transitions.",
+    "standard_basis": [
+      {
+        "label": "RAID convention overview",
+        "url": "https://www.ppm.express/blog/what-is-raid-in-project-management"
+      }
+    ],
+    "file": "raid-log.pmd"
+  },
+  {
+    "id": "risk-register",
+    "title": "Risk register",
+    "family": "delivery",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Formal risk management beyond the RAID summary; board reporting.",
+    "standard_basis": [
+      {
+        "label": "ISO 31000 method summary (standard cited; structure only)",
+        "url": "https://www.gov.br/memp/pt-br/acesso-a-informacao/governanca/gestao-de-riscos/guia-metodologico-gestao-riscos-memp-final-3.pdf"
+      },
+      {
+        "label": "UK Orange Book risk principles (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts"
+      },
+      {
+        "label": "NIAO good practice in risk management",
+        "url": "https://www.niauditoffice.gov.uk/sites/niao/files/media-files/good_practice_in_risk_management.pdf"
+      }
+    ],
+    "file": "risk-register.pmd"
+  },
+  {
+    "id": "comms-plan",
+    "title": "Communications plan (OASIS)",
+    "family": "engagement",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Campaigns or change programmes that need measurable communication.",
+    "standard_basis": [
+      {
+        "label": "OASIS planning model, Government Communication Service (OGL v3.0)",
+        "url": "https://www.communications.gov.uk/publication/oasis-planning-government-communications/"
+      },
+      {
+        "label": "GovS 011 communications standard (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications"
+      }
+    ],
+    "file": "comms-plan.pmd"
+  },
+  {
+    "id": "stakeholder-analysis",
+    "title": "Stakeholder analysis and engagement plan",
+    "family": "engagement",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Starting a project or programme; before major communications.",
+    "standard_basis": [
+      {
+        "label": "Mendelow power-interest matrix (Mendelow, A., 1991; academic citation)",
+        "url": "https://hal.science/hal-04365693/document"
+      }
+    ],
+    "file": "stakeholder-analysis.pmd"
+  },
+  {
+    "id": "budget-summary",
+    "title": "Budget and forecast summary",
+    "family": "finance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Monthly or quarterly financial reporting; board packs.",
+    "standard_basis": [
+      {
+        "label": "ICAEW variance commentary practice",
+        "url": "https://www.icaew.com/technical/technology/excel-community/excel-community-articles/2025/bringing-financial-reports-alive-in-excel-with-visualisation-5"
+      }
+    ],
+    "file": "budget-summary.pmd"
+  },
+  {
+    "id": "change-request",
+    "title": "Change request",
+    "family": "governance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Any change to an approved baseline; ITIL-style change control.",
+    "standard_basis": [
+      {
+        "label": "ITIL change practice walkthrough (structure reference only)",
+        "url": "https://ut.service-now.com/kb_view.do?sys_kb_id=b499f2621b27b954145beac0604bcb1f"
+      }
+    ],
+    "file": "change-request.pmd"
+  },
+  {
+    "id": "decision-record",
+    "title": "Decision record (ADR)",
+    "family": "governance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Recording significant decisions, especially reversible-in-theory, costly-in-practice ones.",
+    "standard_basis": [
+      {
+        "label": "Nygard, Documenting Architecture Decisions (CC0)",
+        "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+      },
+      {
+        "label": "MADR template (MIT or CC0)",
+        "url": "https://adr.github.io/madr/"
+      }
+    ],
+    "file": "decision-record.pmd"
+  },
+  {
+    "id": "incident-postmortem",
+    "title": "Incident postmortem (blameless)",
+    "family": "governance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "After production incidents or significant operational failures.",
+    "standard_basis": [
+      {
+        "label": "Google SRE postmortem culture (structure reference only)",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+      },
+      {
+        "label": "Atlassian incident management handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      }
+    ],
+    "file": "incident-postmortem.pmd"
+  },
+  {
+    "id": "post-implementation-review",
+    "title": "Post-implementation review",
+    "family": "governance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Closing the loop after delivery; feeding lessons back into standards.",
+    "standard_basis": [
+      {
+        "label": "UK Gate 5 Operations Review and Benefits Realisation (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/gate-review-5-operations-review-and-benefit-realisation/gate-review-5-operational-review-and-benefits-realisation"
+      },
+      {
+        "label": "NASA lessons-learned structure (public domain)",
+        "url": "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_8621_001D_/N_PR_8621_001D_.pdf"
+      }
+    ],
+    "file": "post-implementation-review.pmd"
+  },
+  {
+    "id": "sop",
+    "title": "Standard operating procedure",
+    "family": "governance",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Documenting repeatable operational processes for consistency and audit.",
+    "standard_basis": [
+      {
+        "label": "ISO 9001 documented information practice (structure reference only)",
+        "url": "https://www.smartqhse.com/standard-operating-procedure-template"
+      }
+    ],
+    "file": "sop.pmd"
+  },
+  {
+    "id": "business-case-enterprise",
+    "title": "Business case (Five Case Model)",
+    "family": "strategy",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Material, irreversible or high-visibility investment decisions; public-sector style assurance.",
+    "standard_basis": [
+      {
+        "label": "HM Treasury Green Book (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government"
+      },
+      {
+        "label": "Business case guidance for projects and programmes (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/guidance-on-developing-business-cases/guidance-on-developing-business-cases-for-projects-and-programmes"
+      }
+    ],
+    "file": "business-case-enterprise.pmd"
+  },
+  {
+    "id": "business-case-sme",
+    "title": "Business case (small and mid-size)",
+    "family": "strategy",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Smaller proposals that still need an evidence-backed decision record.",
+    "standard_basis": [
+      {
+        "label": "General SME business-case practice; Green Book escalation path (OGL v3.0)",
+        "url": "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government"
+      }
+    ],
+    "file": "business-case-sme.pmd"
+  },
+  {
+    "id": "ogsm-one-pager",
+    "title": "OGSM one-pager",
+    "family": "strategy",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Setting or resetting a team or organisation strategy on one page; mirrors COS Kit OGSM records.",
+    "standard_basis": [
+      {
+        "label": "OGSM framework overview",
+        "url": "https://en.wikipedia.org/wiki/OGSM"
+      },
+      {
+        "label": "OGSM practitioner codification (van Eck and Leenhouts)",
+        "url": "https://www.ogsm.com"
+      }
+    ],
+    "file": "ogsm-one-pager.pmd"
+  },
+  {
+    "id": "qbr",
+    "title": "Quarterly business review",
+    "family": "strategy",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Fixed-cadence business reviews against an OGSM one-pager; mirrors COS Kit metric and decision records.",
+    "standard_basis": [
+      {
+        "label": "QBR structure guidance (decisions, not status)",
+        "url": "https://slideworks.io/resources/how-to-run-a-quarterly-business-review-qbr-structure-and-template"
+      }
+    ],
+    "file": "qbr.pmd"
+  },
+  {
+    "id": "storyline-deck",
+    "title": "Storyline deck (board paper)",
+    "family": "strategy",
+    "format": "pmd",
+    "version": "1",
+    "use_when": "Board papers, steering-committee write-ups and any argument that must survive skimming.",
+    "standard_basis": [
+      {
+        "label": "Minto Pyramid Principle (public summaries; concept names cited, structure only)",
+        "url": "https://www.barbaraminto.com/"
+      },
+      {
+        "label": "Consulting storyline practice overviews",
+        "url": "https://www.craftingcases.com/pyramid-principle/"
+      }
+    ],
+    "file": "storyline-deck.pmd"
+  }
+]

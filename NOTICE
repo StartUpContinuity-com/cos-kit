@@ -14,3 +14,27 @@ container tool runtime references upstream images (Valkey, OPA, Kroki
 companions and others) that are not distributed with this repository and
 carry their own licences; nothing is pulled or started until you supply a
 reviewed image lock.
+
+The cos-consulting and cos-brand skills are original COS Kit text informed by
+publicly documented methodology and by open-source prior art, credited in their
+reference guides (consulting: McKinsey's public seven-step process, Minto
+pyramid-principle summaries, ex-consultant storylining essays and MIT/Apache
+licensed skill projects; branding: WCAG 2.x contrast rules, WHATWG/W3C
+specifications, ECMA-376 Office theme layout, and MIT/Apache licensed
+brand-extraction projects). No third-party skill text is redistributed; the
+deepest consulting-methodology repository found (aapersh) carries no licence
+and was used as structural inspiration only.
+
+The cos-templates skill vendors an unmodified copy of the Portable
+Markdown (PMD) specification (SPEC.md and LAYOUT.md, MIT licence,
+Copyright (c) 2026 Gianluca Esposito; https://github.com/portable-markdown/spec)
+under release/skills/cos-templates/references/pmd-spec/ with its licence
+text. PMD is a draft specification and is used here as documentation and as
+the format of the shipped business document templates. PMD sample documents
+and the Noto fonts that ship with the upstream specification repository are
+NOT redistributed with COS Kit (fonts are licensed under the SIL Open Font
+License 1.1). Template structures follow cited public guidance (HM Treasury
+Green Book and other gov.uk material under the Open Government Licence v3.0,
+NASA public-domain practice, CC0/CC-licensed methods) and structure-only
+reference to copyrighted professional standards; see
+release/skills/cos-templates/references/template-library-guide.md.

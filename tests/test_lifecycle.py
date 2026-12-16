@@ -10,7 +10,7 @@ class Lifecycle(unittest.TestCase):
         self.bundle=self.package('1.1.0',11)
     def package(self,v,seq):
         d=pathlib.Path(self.tmp.name)/('bundle-'+v); d.mkdir(); shutil.copytree(BASE/'release',d/'release'); shutil.copyfile(BASE/'install.py',d/'install.py')
-        p=d/'release/core/cos.py'; p.write_text(p.read_text().replace("VERSION='2.41.0'",f"VERSION='{v}'"))
+        p=d/'release/core/cos.py'; p.write_text(p.read_text().replace("VERSION='2.42.0'",f"VERSION='{v}'"))
         m={'protocol':1,'schema':1,'version':v,'sequence':seq,'expires':(dt.date.today()+dt.timedelta(days=30)).isoformat(),'files':i.tree(d/'release'),'installer_sha256':i.sha(d/'install.py')}; i.js(d/'release-manifest.json',m); (d/'release.sig').write_text(base64.b64encode(self.private.sign(i.canonical(m))).decode()); return d
     def run_cmd(self,*args,ok=True):
         r=subprocess.run([sys.executable,*map(str,args)],capture_output=True,text=True,timeout=30,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
@@ -26,7 +26,7 @@ class Lifecycle(unittest.TestCase):
     def test_plan_no_writes(self):
         self.ins('plan','--harness','all'); self.assertFalse(self.root.exists())
     def test_signed_install_all_and_portable_skill(self):
-        self.init(); self.assertEqual(self.state()['trust'],'signed'); self.assertEqual(len(self.state()['skills']),12)
+        self.init(); self.assertEqual(self.state()['trust'],'signed'); self.assertEqual(len(self.state()["skills"]),15)
         p=self.custom(); self.cli('kit','skill','add','--source',p); self.assertFalse(self.state()['skills']['customer-skill']['enabled']); self.cli('kit','skill','read','customer-skill',ok=False)
         self.cli('kit','skill','enable','customer-skill'); data=json.loads(self.cli('kit','skill','read','customer-skill').stdout); self.assertIn('First',data['instructions']); self.assertTrue(pathlib.Path(data['resource_directory']).is_relative_to(self.root))
         for loc in i.paths(self.home).values():

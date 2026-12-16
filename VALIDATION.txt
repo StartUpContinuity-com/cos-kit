@@ -1,44 +1,76 @@
-COS Kit public beta 2.41.0 (sequence 243) — published build evidence, 2026-12-16
-Base: COS Kit R2.40 (2.4.0) payload. All 38 release payload files are byte-identical to the
-R2.40 release except: release/core/cos.py (embedded release version constant only,
-'2.4.0' -> '2.41.0'), release/core/cos_runtime/cli.py (prerequisites() now plans Podman
-installation for apt-get, dnf, zypper, pacman and apk systems, still requiring explicit
-user approval through the existing YES-confirmation operator gate), and install.py, which
-carries the R2.40 lifecycle logic plus one additive, read-only capability: generic harness
-detection. install.py changes are detection-only; no lifecycle, signature or recovery
-behaviour was altered.
-Generic detection design (works on any Linux machine, no machine-specific assumptions):
-- CLI harness binaries detected from PATH (deepseek, opencode, claude, codex, gemini).
-- Desktop apps detected in user and system desktop-entry directories (including Flatpak,
-  Snap and Nix store locations) against the maintained catalogue; unknown-but-plausible
-  AI-assistant entries are flagged by a conservative word-boundary keyword scan and are
-  never integrated or modified. Detection result is empty and explicit when nothing matches.
-- setup.py runs a visible self-setup: detection pass first (nothing written), signed
-  install, runtime configuration, and a consent-gated offer for missing prerequisites
-  (Podman install remains explicit and interactive; unsupported distros receive manual
-  guidance instead of a command). installer_sha256 covers this install.py; setup.py is a
-  wrapper not covered by the manifest.
-- The detection regression test is hermetic: it isolates from the host machine's
-  system-wide desktop directories, so the suite behaves identically everywhere.
-The release manifest was regenerated for 2.41.0 and signed with the publisher Ed25519 key
-(release.sig; public key shipped as cos-kit-public.pem).
-Excluded from this public build versus the private R2.40 kit: private seller tooling
-(commercial/), internal reference archives and assessment documents (reference/*,
-including historical ZIP archives, the R1.01 DOCX and UI prototypes). reference/legacy-r1
-keeps the R1 installer and runtime because the lifecycle suite exercises legacy adoption.
+COS Kit public beta 2.42.0 (sequence 244) — published build evidence, 2026-12-16
+Base: COS Kit 2.41.0 (sequence 243) payload. Behavioural code is unchanged from 2.41.0
+except the release version constant in release/core/cos.py. 2.42.0 is additive:
+release/core/cos_runtime/capability-catalogue.json gains three skill-to-domain
+mappings (cos-templates -> skills, cos-consulting -> skills, cos-brand -> skills;
+capability identities remain the same 17 append-only IDs), three built-in skill
+directories change or are added: release/skills/cos-templates/ (SKILL.md,
+assets/templates/ with index.json and 20 PMD business document templates,
+references/ including the unmodified vendored PMD 0.1 draft specification (MIT,
+fetched 2026-12-16 from github.com/portable-markdown/spec), and a standard-library
+operator script scripts/template.py), release/skills/cos-consulting/ (SKILL.md plus a
+cited methodology guide; original text informed by public sources and licensed prior
+art, none of it redistributed), release/skills/cos-brand/ (SKILL.md, a cited branding
+guide, and a standard-library operator script scripts/brand.py for offline CSS/Office
+theme extraction, WCAG contrast checking and palette application), and
+release/skills/cos-start/SKILL.md gains one paragraph pointing business-document work
+at cos-templates. setup.py prints an optional brand-alignment offer after setup.
+Tests gain tests/test_templates.py (9 regressions) and tests/test_brand_skills.py
+(8 regressions). Docs, NOTICE, README, VALIDATION and the version seams are updated
+for 2.42.0, and the install prompts/requirements now state that signed installs need
+the cryptography package for Ed25519 verification (imported lazily; stdlib-only paths
+such as plan and the synthetic drive are unaffected). No container service, gateway
+operation, credential or lifecycle behaviour changed.
+Template library design notes (offline, text-only, no new execution surface):
+- Templates are plain UTF-8 PMD 0.1 draft text: business case (Green Book Five Case
+  Model and SME form), OGSM one-pager, QBR, project charter, project plan, RAID log,
+  risk register, RACI, BRD, SOW, budget summary (typed variance table), change
+  request, post-implementation review, blameless postmortem, decision record, SOP,
+  stakeholder analysis, communications plan. index.json records the standard basis
+  with source URLs per template; OGL v3.0 attribution and licence discipline are
+  documented in the library guide and NOTICE. No third-party template file is
+  redistributed.
+- Agents pull templates through the existing skill path (kit skill read cos-templates
+  returns the resource directory); production works by reading text and replacing
+  {{PLACEHOLDER}} fields. scripts/template.py is operator tooling and is never run by
+  agents without explicit user approval.
+- Structural validation (sections, meta discipline, forms, assets, body images/links,
+  pipe-table cell counts, placeholders) was cross-checked against the upstream PMD
+  sample corpus: all five official valid samples pass with zero errors, and 14 of the
+  23 official invalid samples are caught (the remainder exercise full body grammar,
+  formulas, layout and comment anchoring, which stay with the reference
+  implementation's pmd check). The reference implementation itself was NOT built or
+  run in this verification environment (no Rust toolchain); this limitation is stated
+  in docs/FINAL-REVIEW-R2.42.md. PMD 0.1 is a draft and may change before 1.0.
+The release manifest was regenerated for 2.42.0 and signed with the publisher Ed25519
+key (release.sig; public key shipped as cos-kit-public.pem); sequence 244 is strictly
+greater than every published sequence.
+Excluded from this public build remains: private seller tooling (commercial/), the
+internal reference archives, and the PMD upstream sample documents and Noto fonts
+(SIL OFL 1.1), which are NOT redistributed.
 Verification performed on this exact tree (Linux, Python 3.14.4):
-1. Manifest integrity: all 38 payload digests and the installer digest re-verified;
-   signature verified through the kit's own install.verify_package (expiry check on).
-2. Negative test: install without a public key or --development-unsigned is REFUSED.
-3. Signed self-setup into a fresh isolated home: detection banner, trust=signed, tool
-   profile configured, status 2.41.0/schema 1, kit doctor reports no problems, 17
-   capabilities all protected and effective; system-wide desktop apps reported without
-   any stub written to them.
-4. Synthetic test drive (tools/test_drive.py): PASS, exit 0.
-5. Full regression suite (python3 -m unittest discover -s tests): Ran 56 tests - OK
-   (55 prior regressions plus the new hermetic generic-detection test).
-Not production certified. Mandatory open gates: live five-host qualification, reviewed
-digest-pinned container images (browser/search/Temporal/EverOS blocked), provider OAuth,
-independent security review, dual-slot recovery, migrations/TUF, commercial controls,
-managed desktop-app adapters. Use synthetic/non-sensitive data only. See
-docs/RELEASE-GATES-R2.20.md, docs/RELEASE-GATES-R2.30.md and docs/FINAL-REVIEW-R2.40.md.
+1. Manifest integrity: all 67 payload digests and the installer digest re-verified;
+   Ed25519 signature verified against cos-kit-public.pem through the kit's own
+   install.verify_package (expiry check on).
+2. Negative test: install without a public key or --development-unsigned is REFUSED
+   ("Trusted public key required") and writes no active.json.
+3. Signed self-setup into a fresh isolated home: trust=signed, tool profile light,
+   status 2.42.0/schema 1, kit doctor reports no problems, 17 capabilities all
+   protected and effective; `kit skill read cos-templates` returns origin=builtin and
+   a resource directory whose assets/templates/index.json lists all 20 templates.
+4. Synthetic test drive (tools/test_drive.py): PASS, exit 0, 17 protected
+   capabilities; result retained in the isolated home.
+5. Full regression suite (python3 -m unittest discover -s tests): Ran 73 tests - OK
+   (56 prior regressions plus 9 template-library regressions, which include
+   structural validation of every shipped template and negative structural cases,
+   and 8 new built-in-skill/brand regressions: frontmatter of every built-in skill,
+   package hygiene, CSS/Office-theme extraction, WCAG contrast values, branding.json
+   schema validation with low-contrast warnings, and token application/refusal
+   behaviour). Counts above reflect the run recorded in this file.
+Not production certified. Mandatory open gates unchanged from 2.41.0: live five-host
+qualification, reviewed digest-pinned container images (browser/search/Temporal/EverOS
+blocked), provider OAuth, independent security review, dual-slot recovery,
+migrations/TUF, commercial controls, managed desktop-app adapters — plus, for the
+template library: reference-implementation (pmd CLI) validation and PMD 1.0 migration
+watch. Use synthetic/non-sensitive data only. See docs/RELEASE-GATES-R2.20.md,
+docs/RELEASE-GATES-R2.30.md, docs/FINAL-REVIEW-R2.40.md and docs/FINAL-REVIEW-R2.42.md.
