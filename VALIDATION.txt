@@ -1,32 +1,44 @@
-COS Kit public beta 2.40.1 (sequence 242) — published build evidence, 2026-12-15
+COS Kit public beta 2.41.0 (sequence 243) — published build evidence, 2026-12-16
 Base: COS Kit R2.40 (2.4.0) payload. All 38 release payload files are byte-identical to the
-R2.40 release except release/core/cos.py: the embedded release version constant only
-('2.4.0' -> '2.40.1'). install.py carries the R2.40 lifecycle logic plus one additive,
-read-only capability: desktop harness-app detection (desktop entries and well-known config
-directories for OpenCode, ChatGPT, Claude, Codex, DeepSeek and Gemini), reported through
-install plan output, install reports and kit doctor. Desktop apps are reported for
-awareness only; they receive no managed stubs. setup.py now runs a visible self-setup:
-detection pass first (nothing written), then signed install, runtime configuration, and a
-consent-gated offer for missing prerequisites (Podman install remains explicit and
-interactive). installer_sha256 covers this updated install.py; setup.py is a wrapper not
-covered by the manifest. The release manifest was regenerated for 2.40.1 and signed with
-the publisher Ed25519 key (release.sig; public key shipped as cos-kit-public.pem).
+R2.40 release except: release/core/cos.py (embedded release version constant only,
+'2.4.0' -> '2.41.0'), release/core/cos_runtime/cli.py (prerequisites() now plans Podman
+installation for apt-get, dnf, zypper, pacman and apk systems, still requiring explicit
+user approval through the existing YES-confirmation operator gate), and install.py, which
+carries the R2.40 lifecycle logic plus one additive, read-only capability: generic harness
+detection. install.py changes are detection-only; no lifecycle, signature or recovery
+behaviour was altered.
+Generic detection design (works on any Linux machine, no machine-specific assumptions):
+- CLI harness binaries detected from PATH (deepseek, opencode, claude, codex, gemini).
+- Desktop apps detected in user and system desktop-entry directories (including Flatpak,
+  Snap and Nix store locations) against the maintained catalogue; unknown-but-plausible
+  AI-assistant entries are flagged by a conservative word-boundary keyword scan and are
+  never integrated or modified. Detection result is empty and explicit when nothing matches.
+- setup.py runs a visible self-setup: detection pass first (nothing written), signed
+  install, runtime configuration, and a consent-gated offer for missing prerequisites
+  (Podman install remains explicit and interactive; unsupported distros receive manual
+  guidance instead of a command). installer_sha256 covers this install.py; setup.py is a
+  wrapper not covered by the manifest.
+- The detection regression test is hermetic: it isolates from the host machine's
+  system-wide desktop directories, so the suite behaves identically everywhere.
+The release manifest was regenerated for 2.41.0 and signed with the publisher Ed25519 key
+(release.sig; public key shipped as cos-kit-public.pem).
 Excluded from this public build versus the private R2.40 kit: private seller tooling
-(commercial/), internal reference archives and assessment documents (reference/*, including
-historical ZIP archives, the R1.01 DOCX and UI prototypes). reference/legacy-r1 keeps the
-R1 installer and runtime because the lifecycle suite exercises legacy adoption there.
+(commercial/), internal reference archives and assessment documents (reference/*,
+including historical ZIP archives, the R1.01 DOCX and UI prototypes). reference/legacy-r1
+keeps the R1 installer and runtime because the lifecycle suite exercises legacy adoption.
 Verification performed on this exact tree (Linux, Python 3.14.4):
 1. Manifest integrity: all 38 payload digests and the installer digest re-verified;
    signature verified through the kit's own install.verify_package (expiry check on).
 2. Negative test: install without a public key or --development-unsigned is REFUSED.
-3. Signed self-setup into a fresh isolated home: detection banner, trust=signed, zero
-   adapter conflicts, tool profile configured, status 2.40.1/schema 1, kit doctor reports
-   no problems, 17 capabilities all protected and effective, desktop detection reported
-   (this machine: ChatGPT, Codex) with no stubs written to desktop apps.
+3. Signed self-setup into a fresh isolated home: detection banner, trust=signed, tool
+   profile configured, status 2.41.0/schema 1, kit doctor reports no problems, 17
+   capabilities all protected and effective; system-wide desktop apps reported without
+   any stub written to them.
 4. Synthetic test drive (tools/test_drive.py): PASS, exit 0.
-5. Full regression suite (python3 -m unittest discover -s tests): Ran 55 tests - OK.
+5. Full regression suite (python3 -m unittest discover -s tests): Ran 56 tests - OK
+   (55 prior regressions plus the new hermetic generic-detection test).
 Not production certified. Mandatory open gates: live five-host qualification, reviewed
 digest-pinned container images (browser/search/Temporal/EverOS blocked), provider OAuth,
 independent security review, dual-slot recovery, migrations/TUF, commercial controls,
-desktop-app managed adapters. Use synthetic/non-sensitive data only. See
+managed desktop-app adapters. Use synthetic/non-sensitive data only. See
 docs/RELEASE-GATES-R2.20.md, docs/RELEASE-GATES-R2.30.md and docs/FINAL-REVIEW-R2.40.md.

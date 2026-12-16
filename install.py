@@ -116,30 +116,40 @@ def paths(home):
     xdg=P.Path(os.environ.get('XDG_CONFIG_HOME',str(home/'.config'))).expanduser().absolute() if live else home/'.config'
     return {'deepseek':dsh/'skills','opencode':xdg/'opencode/skills','claude':home/'.claude/skills','codex':home/'.agents/skills','gemini':home/'.gemini/skills'}
 
-# Read-only detection of installed harness desktop apps. COS Kit reports them for
-# awareness only: desktop integration contracts are app-specific and are NOT stub
-# targets until an app ships a managed skills interface (see docs/SKILLS.md).
+# Read-only detection of installed harness desktop apps. Generic by design: works on any
+# Linux machine, reports nothing when nothing matches, and never writes to detected apps.
+# Tier 1 (apps): the maintained catalogue of harnesses COS Kit knows how to integrate with.
+# Tier 2 (possible_ai_apps): a conservative keyword scan of every desktop entry so users on
+# unrecognised setups still see what was found. Desktop integration contracts are app-specific
+# and are NOT stub targets until an app ships a managed skills interface (see docs/SKILLS.md).
 DESKTOP_APPS=(('opencode','OpenCode'),('chatgpt','ChatGPT'),('claude','Claude'),('codex','Codex'),('deepseek','DeepSeek'),('gemini','Gemini'))
 APP_CONFIG_HINTS={'opencode':('.config/opencode',),'chatgpt':('.config/ChatGPT',),'claude':('.claude',),'codex':('.codex',),'deepseek':('.config/DeepSeek','.deepseek'),'gemini':('.gemini',)}
-DESKTOP_ENTRY_DIRS=('.local/share/applications','.local/share/flatpak/exports/share/applications')
+POSSIBLE_AI_RE=re.compile(r'\b(ai|assistant|chatgpt|chatbot|copilot|companion|deepseek|gemini|claude|codex|opencode|llm|ollama|lmstudio|lm-studio)\b',re.I)
+DESKTOP_ENTRY_DIRS=('.local/share/applications','.local/share/flatpak/exports/share/applications','.config/flatpak/exports/share/applications')
+SYSTEM_DESKTOP_DIRS=('/usr/share/applications','/usr/local/share/applications','/var/lib/flatpak/exports/share/applications','/var/lib/snapd/desktop/applications','/run/current-system/sw/share/applications')
 
 def detect_desktop(home):
-    home=P.Path(home)
-    entries=[]
-    for rel in DESKTOP_ENTRY_DIRS+('/usr/share/applications','/var/lib/flatpak/exports/share/applications'):
-        d=home/rel if rel.startswith('.') else P.Path(rel)
+    home=P.Path(home); entries=[]; scanned=0
+    for d in [home/r for r in DESKTOP_ENTRY_DIRS]+[P.Path(p) for p in SYSTEM_DESKTOP_DIRS]:
         try:
             if not d.is_dir(): continue
+            scanned+=1
             for f in sorted(d.glob('*.desktop')):
                 try: entries.append((f.name.lower(),f.read_text(encoding='utf-8',errors='replace').lower()))
                 except OSError: continue
         except OSError: continue
-    found={}
+    apps={}
     for key,label in DESKTOP_APPS:
         hits=sorted({n for n,t in entries if key in n or key in t})[:4]
-        cfg=[rel for rel in APP_CONFIG_HINTS.get(key,()) if (home/rel).exists()]
-        if hits or cfg: found[key]={'app':label,'desktop_entries':hits,'config_found':[str(home/r) for r in cfg]}
-    return found
+        cfg=[str(home/r) for r in APP_CONFIG_HINTS.get(key,()) if (home/r).exists()]
+        if hits or cfg: apps[key]={'app':label,'desktop_entries':hits,'config_found':cfg}
+    matched=tuple(apps)
+    possible=[]
+    for n,t in entries:
+        if any(k in n or k in t for k in matched): continue
+        m=POSSIBLE_AI_RE.search(t)
+        if m and len(possible)<8: possible.append({'entry':n,'matched':m.group(0).lower()})
+    return {'apps':apps,'possible_ai_apps':possible,'scanned_dirs':scanned}
 
 def stub(root,n,entry):
     cmd='python3 '+shlex.quote(str(root/'bin/cos-kit.py'))+' kit skill read '+shlex.quote(n)

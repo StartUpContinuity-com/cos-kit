@@ -1,6 +1,6 @@
 """COS Kit local single-user core. No external network calls."""
 import argparse, contextlib, datetime as dt, json, math, os, pathlib, sqlite3, sys, uuid, subprocess
-VERSION='2.40.1'; SCHEMA=1
+VERSION='2.41.0'; SCHEMA=1
 ROOT=pathlib.Path(os.environ.get('COS_KIT_HOME',pathlib.Path.home()/'.local/cos-kit')).expanduser().resolve()
 # Tables are separated by business entity. JSON payload is validated at the service boundary.
 FIELDS={

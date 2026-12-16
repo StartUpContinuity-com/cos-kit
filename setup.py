@@ -32,13 +32,21 @@ def main():
     if a.user_home:plan_cmd+=['--user-home',str(home)]
     detected=run(plan_cmd)
     cli=sorted(h for h,v in detected['host_binaries'].items() if v)
-    desktop=detected.get('desktop_apps',{})
+    det=detected.get('desktop_apps') or {}
+    apps=det.get('apps',{}); possible=det.get('possible_ai_apps',[])
     say('COS Kit setup — checking this machine first (nothing written yet):')
     say('  CLI harness binaries found : '+((', '.join(cli)) if cli else 'none on PATH'))
-    say('  Harness desktop apps found : '+((', '.join(sorted(v['app'] for v in desktop.values()))) if desktop else 'none detected'))
+    say('  Harness desktop apps found : '+((', '.join(sorted(v['app'] for v in apps.values()))) if apps else 'none from the supported catalogue'))
+    if possible:
+        names=', '.join(sorted({p['entry'][:-len('.desktop')] if p['entry'].endswith('.desktop') else p['entry'] for p in possible})[:6])
+        say('  Possible AI-assistant apps : '+names+' (recognised by name only; not managed)')
     say('  Podman                     : '+(shutil.which('podman') or 'not installed'))
     if a.install_podman and not shutil.which('podman'):
-        say('  Will request your approval to install Podman with the system package manager.')
+        say('  Will request your approval to install Podman with your distribution package manager.')
+    if not cli and not apps:
+        say('  No harnesses detected yet — COS Kit installs fine anyway and serves any')
+        say('  supported harness the moment you install it (DeepSeek, OpenCode, Claude,')
+        say('  Codex, Gemini CLI). Nothing here depends on what is already present.')
     say()
     import json
     cfg=root/'config/tool-runtime.json';existing=json.loads(cfg.read_text()) if cfg.is_file() else {}
@@ -64,11 +72,16 @@ def main():
             say('Optional container runtime: Podman is not installed. To request a consent-gated')
             say('installation via your system package manager, re-run setup with --install-podman.')
     if a.login:run([sys.executable,str(launcher),'tool','login'])
-    apps=result.get('detected_desktop_apps',{})
-    if apps:
-        say('Desktop harness apps detected: '+(', '.join(sorted(v['app'] for v in apps.values()))))
+    res=result.get('detected_desktop_apps') or {}
+    rapps=res.get('apps',{}); rpossible=res.get('possible_ai_apps',[])
+    if rapps:
+        say('Desktop harness apps detected: '+(', '.join(sorted(v['app'] for v in rapps.values()))))
         say('  Reported for awareness; desktop apps receive no managed stubs until they ship')
         say('  a skills interface COS Kit can manage (docs/SKILLS.md).')
+    if rpossible:
+        say('Possible AI-assistant desktop apps (recognised by name only): '+
+            ', '.join(sorted({p['entry'][:-len('.desktop')] if p['entry'].endswith('.desktop') else p['entry'] for p in rpossible})[:6]))
+        say('  These are unrecognised to COS Kit; nothing is integrated or modified for them.')
     say('Next: restart your harness and ask it to load the cos-start skill.')
     say('Verify with: python3 "'+str(launcher)+'" kit doctor')
 if __name__=='__main__':main()

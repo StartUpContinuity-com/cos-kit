@@ -39,4 +39,24 @@ class Review(unittest.TestCase):
         other=self.base/'other';other.mkdir();self.run_cmd(BASE/'setup.py','--user-home',other,'--harness','codex','--development-unsigned');dest=other/'.local/cos-kit';cli=dest/'bin/cos-kit.py'
         self.run_cmd(cli,'kit','restore','--source',snapshot,'--confirm-restore');self.assertIn('strategy',capabilities.state(dest)['disabled']);self.assertFalse(json.loads((dest/'active.json').read_text())['skills']['cos-ogsm']['enabled']);self.assertEqual(json.loads(self.run_cmd(cli,'show','workspace',w['id']).stdout)['name'],'Portable review')
         (dest/'active.json').write_text('{broken');r=json.loads(self.run_cmd(BASE/'install.py','doctor','--user-home',other).stdout);self.assertEqual(r['status'],'recovery-required');self.assertTrue(r['committed_candidates']);self.assertEqual((dest/'active.json').read_text(),'{broken')
+    def test_detect_desktop_generic(self):
+        # Hermetic: isolate from the host machine's system-wide desktop directories.
+        saved=(install.DESKTOP_ENTRY_DIRS,install.SYSTEM_DESKTOP_DIRS)
+        install.DESKTOP_ENTRY_DIRS=('.local/share/applications',); install.SYSTEM_DESKTOP_DIRS=()
+        try:
+            home=self.base/'detection-home';d=home/'.local/share/applications';d.mkdir(parents=True)
+            (d/'chatgpt.desktop').write_text('[Desktop Entry]\nName=ChatGPT\nExec=/usr/bin/chatgpt\n')
+            (d/'helper.desktop').write_text('[Desktop Entry]\nName=SuperHelper AI Assistant\nExec=/opt/helper\n')
+            (d/'calculator.desktop').write_text('[Desktop Entry]\nName=Calculator\nExec=calc\n')
+            r=install.detect_desktop(home)
+            self.assertIn('chatgpt',r['apps']);self.assertTrue(r['apps']['chatgpt']['desktop_entries'])
+            found=[p['entry'] for p in r['possible_ai_apps']]
+            self.assertIn('helper.desktop',found);self.assertNotIn('calculator.desktop',found);self.assertNotIn('chatgpt.desktop',found)
+            self.assertEqual(install.detect_desktop(self.base/'missing-home'),{'apps':{},'possible_ai_apps':[],'scanned_dirs':0})
+        finally:
+            install.DESKTOP_ENTRY_DIRS,install.SYSTEM_DESKTOP_DIRS=saved
+        # The shipped defaults must include system-wide directories so catalogue apps
+        # installed system-wide are still found on any machine.
+        self.assertIn('/usr/share/applications',install.SYSTEM_DESKTOP_DIRS)
+
 if __name__=='__main__':unittest.main()

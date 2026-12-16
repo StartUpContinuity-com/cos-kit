@@ -19,8 +19,10 @@ def prerequisites():
     import platform
     if shutil.which('podman'):return {'podman':shutil.which('podman'),'action':'Verify rootless and local engine before starting services'}
     if platform.system()!='Linux':return {'podman':None,'action':'Install official Podman and qualify Podman Machine separately; not supported in this release candidate'}
-    for cmd in ('apt-get','dnf','zypper'):
-        if shutil.which(cmd):return {'podman':None,'command':['sudo',cmd,'install','podman'],'action':'User-approved package manager installation; no automatic escalation'}
+    for cmd in ('apt-get','dnf','zypper','pacman','apk'):
+        if shutil.which(cmd):
+            c={'apt-get':['sudo','apt-get','install','-y','podman'],'dnf':['sudo','dnf','install','-y','podman'],'zypper':['sudo','zypper','install','-y','podman'],'pacman':['sudo','pacman','-S','--needed','podman'],'apk':['sudo','apk','add','podman']}[cmd]
+            return {'podman':None,'command':c,'package_manager':cmd,'action':'User-approved package manager installation; no automatic escalation'}
     return {'podman':None,'action':'Install Podman using your approved distribution package manager'}
 
 def configure_login(root):
